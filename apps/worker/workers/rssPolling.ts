@@ -13,9 +13,9 @@ export async function startRSSPolling() {
     const parser = new Parser();
 
     await Promise.all(
-      rssSubscriptions.map(async (rssSubscription) => {
-        rssHandler(rssSubscription, parser);
-      })
+      rssSubscriptions.map((rssSubscription) =>
+        rssHandler(rssSubscription, parser)
+      )
     );
     await delay(pollingIntervalInSeconds);
   }
